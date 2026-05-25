@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 让网页在手机等移动设备上也能正常显示 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张同学 - 个人介绍</title>
+  <style>
+    /* ========== 全局样式 ========== */
+    * {
+      margin: 0;           /* 清除默认外边距 */
+      padding: 0;          /* 清除默认内边距 */
+      box-sizing: border-box;  /* 让元素的宽高包含padding和border */
+    }
+
+    body {
+      /* 青绿色系渐变背景 */
+      background: linear-gradient(135deg, #e0f7f4 0%, #f0fdf9 50%, #e8f5f0 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #1a3a34;      /* 深色文字，与青绿色背景搭配 */
+      min-height: 100vh;   /* 最小高度占满整个视口 */
+    }
+
+    /* ========== 主容器 ========== */
+    .container {
+      max-width: 900px;    /* 最大宽度，保持内容不会太宽 */
+      margin: 0 auto;      /* 水平居中 */
+      padding: 60px 20px;  /* 上下60px，左右20px的内边距 */
+    }
+
+    /* ========== 顶部标题区域 ========== */
+    .header {
+      text-align: center;  /* 文字居中 */
+      margin-bottom: 40px; /* 下方留出间距 */
+    }
+
+    .header h1 {
+      font-size: 2.8rem;   /* 大标题字号 */
+      font-weight: 700;    /* 粗体 */
+      color: #0d7a6b;      /* 青绿色主色 */
+      margin-bottom: 12px; /* 标题下方间距 */
+      letter-spacing: 2px; /* 字间距 */
+    }
+
+    .header .subtitle {
+      font-size: 1.15rem;  /* 副标题字号稍小 */
+      color: #4a9e8e;      /* 稍浅的青绿色 */
+      font-weight: 400;    /* 正常粗细 */
+    }
+
+    /* ========== 个人照片 + 自我介绍区域 ========== */
+    .profile-section {
+      display: flex;       /* 弹性布局，照片和文字横向排列 */
+      align-items: center; /* 垂直居中对齐 */
+      gap: 36px;           /* 照片和文字之间的间距 */
+      margin-bottom: 50px; /* 下方留出间距 */
+    }
+
+    /* 照片外层容器（圆形边框） */
+    .avatar-wrapper {
+      flex-shrink: 0;      /* 不让照片被压缩 */
+    }
+
+    .avatar {
+      width: 160px;        /* 照片宽度 */
+      height: 160px;       /* 照片高度 */
+      border-radius: 50%;  /* 圆形 */
+      object-fit: cover;   /* 图片按比例裁剪填满 */
+      border: 4px solid rgba(13, 122, 107, 0.2);  /* 青绿色边框 */
+      box-shadow: 0 4px 16px rgba(13, 122, 107, 0.15);  /* 柔和阴影 */
+    }
+
+    /* 自我介绍文字 */
+    .bio {
+      font-size: 1.05rem;
+      line-height: 1.8;    /* 行高，让段落更易读 */
+      color: #2c5e54;
+    }
+
+    /* ========== 卡片容器（三张卡片横向排列） ========== */
+    .cards {
+      display: grid;       /* 使用网格布局 */
+      grid-template-columns: repeat(3, 1fr);  /* 三列等宽 */
+      gap: 24px;           /* 卡片之间的间距 */
+    }
+
+    /* ========== 单张卡片样式 ========== */
+    .card {
+      background: rgba(255, 255, 255, 0.85);  /* 半透明白色背景 */
+      border-radius: 16px;  /* 圆角 */
+      padding: 32px 24px;   /* 内边距 */
+      box-shadow: 0 4px 20px rgba(13, 122, 107, 0.1);  /* 淡淡的青绿色阴影 */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;  /* 鼠标悬停动画 */
+    }
+
+    /* 鼠标悬停时卡片微微上浮 */
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 30px rgba(13, 122, 107, 0.18);
+    }
+
+    /* 卡片图标（emoji） */
+    .card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    /* 卡片标题 */
+    .card h2 {
+      font-size: 1.25rem;
+      color: #0d7a6b;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    /* 卡片内容列表 */
+    .card ul {
+      list-style: none;    /* 去掉默认列表样式 */
+      padding: 0;
+    }
+
+    .card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(13, 122, 107, 0.1);  /* 每条下方的细线 */
+      font-size: 0.95rem;
+      color: #2c5e54;
+      line-height: 1.6;    /* 行高，让文字不那么挤 */
+    }
+
+    /* 去掉最后一个元素的底线 */
+    .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* ========== 底部区域 ========== */
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(13, 122, 107, 0.15);
+      font-size: 0.85rem;
+      color: #6aab9d;
+    }
+
+    /* ========== 响应式：屏幕变窄时布局调整 ========== */
+    @media (max-width: 700px) {
+      .cards {
+        grid-template-columns: 1fr;  /* 卡片变成单列 */
+      }
+      .header h1 {
+        font-size: 2rem;
+      }
+      /* 照片和自我介绍变成上下排列 */
+      .profile-section {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ===== 顶部标题区 ===== -->
+    <div class="header">
+      <h1 id="pageTitle">你好，我是张同学 👋</h1>
+      <p class="subtitle" id="pageSubtitle">前端开发工程师 · 编程新手 · 持续学习中</p>
+    </div>
+
+    <!-- ===== 个人照片 + 自我介绍 ===== -->
+    <div class="profile-section">
+      <div class="avatar-wrapper">
+        <img 
+          id="pageAvatar"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" 
+          alt="张同学的个人照片"
+          class="avatar"
+        />
+      </div>
+      <p class="bio" id="pageBio">
+        大家好！我是一名正在入门编程的大二学生。目前就读于某某大学计算机科学与技术专业，
+        对前端开发充满热情。虽然我还是新手，但每天都在学习 HTML、CSS 和 JavaScript，
+        希望未来能独立做出漂亮的网页应用。我相信坚持和热爱是最好的老师，期待在编程路上不断进步！
+      </p>
+    </div>
+
+    <!-- ===== 三张信息卡片 ===== -->
+    <div class="cards">
+      
+      <!-- 教育背景卡片 -->
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h2>教育背景</h2>
+        <ul id="eduList">
+          <li>某某大学 · 计算机科学与技术</li>
+          <li>本科在读（大二）</li>
+          <li>GPA 3.6 / 4.0</li>
+        </ul>
+      </div>
+
+      <!-- 技能卡片 -->
+      <div class="card">
+        <div class="icon">💡</div>
+        <h2>我的技能</h2>
+        <ul id="skillList">
+          <li>HTML / CSS 基础</li>
+          <li>正在学习 JavaScript</li>
+          <li>会使用 Git 进行版本管理</li>
+        </ul>
+      </div>
+
+      <!-- 联系方式卡片 -->
+      <div class="card">
+        <div class="icon">📬</div>
+        <h2>联系方式</h2>
+        <ul id="contactList">
+          <li>邮箱：zhang@example.com</li>
+          <li>微信：zhang_student</li>
+          <li>GitHub：github.com/zhang</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ===== 底部 ===== -->
+    <div class="footer">
+      © 2026 张同学 · 用 ❤️ 和 HTML 搭建
+    </div>
+
+  </div>
+
+  <!-- ===== JavaScript：从后端 API 加载动态内容 ===== -->
+  <script>
+    // 页面加载完成后，尝试从后端获取最新数据
+    window.addEventListener('DOMContentLoaded', async function() {
+      try {
+        // 请求后端数据接口
+        const res = await fetch('/api/data');
+        
+        // 如果请求成功（后端已启动），用返回的数据替换页面内容
+        if (res.ok) {
+          const data = await res.json();
+          renderData(data);
+        }
+        // 如果请求失败（说明后端未启动），页面仍显示 HTML 中的默认内容
+      } catch (err) {
+        console.log('后端未启动，使用页面默认内容');
+      }
+    });
+
+    /**
+     * 将后端返回的数据渲染到页面上
+     * @param {Object} data - 从 /api/data 接口获取的数据
+     */
+    function renderData(data) {
+      // 更新标题和副标题
+      document.getElementById('pageTitle').textContent = data.title || '';
+      document.getElementById('pageSubtitle').textContent = data.subtitle || '';
+      
+      // 更新照片
+      if (data.avatar) {
+        document.getElementById('pageAvatar').src = data.avatar;
+      }
+      
+      // 更新自我介绍
+      document.getElementById('pageBio').textContent = data.bio || '';
+      
+      // 更新教育背景列表
+      if (data.education) {
+        const eduList = document.getElementById('eduList');
+        eduList.innerHTML = data.education.map(item => `<li>${item}</li>`).join('');
+      }
+      
+      // 更新技能列表
+      if (data.skills) {
+        const skillList = document.getElementById('skillList');
+        skillList.innerHTML = data.skills.map(item => `<li>${item}</li>`).join('');
+      }
+      
+      // 更新联系方式列表
+      if (data.contact) {
+        const contactList = document.getElementById('contactList');
+        contactList.innerHTML = data.contact.map(item => `<li>${item}</li>`).join('');
+      }
+    }
+  </script>
+
+</body>
+</html>

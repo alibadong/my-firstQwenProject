@@ -1,0 +1,22 @@
+{
+  "title": "你好，我是张同学 👋",
+  "subtitle": "AI工程师 · 编程新手 · 持续学习中",
+  "bio": "大家好！我是一名正在入门编程的大一学生。目前就读于某某大学计算机科学与技术专业，对前端开发充满热情。虽然我还是新手，但每天都在学习 HTML、CSS 和 JavaScript，希望未来能独立做出漂亮的网页应用。我相信坚持和热爱是最好的老师，期待在编程路上不断进步！",
+  "avatar_file": "avatar_d503f235.jpeg",
+  "avatar": "http://localhost:8080/uploads/avatar_d503f235.jpeg",
+  "education": [
+    "某某大学 · 计算机科学与技术",
+    "本科在读（大一）",
+    "GPA 3.6 / 4.0"
+  ],
+  "skills": [
+    "HTML / CSS 基础",
+    "正在学习 JavaScript",
+    "会使用 Git 进行版本管理"
+  ],
+  "contact": [
+    "邮箱：zhang@example.com",
+    "微信：zhang_student",
+    "GitHub：github.com/zhang"
+  ]
+}
